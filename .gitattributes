@@ -1,0 +1,4 @@
+# Keep shell scripts and Docker configs LF across Windows/Linux builds
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.conf text eol=lf

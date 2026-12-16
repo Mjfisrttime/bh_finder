@@ -1,0 +1,433 @@
+/* ==========================================================
+ * BH FINDER — Homepage Styles (index.css)
+ * ==========================================================
+ * Hero section, search form, features, map button
+ * Loaded on index.php only
+ * ========================================================== */
+
+/* ===== HERO SECTION ===== */
+.hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: clamp(4rem, 15vw, 8rem) clamp(1rem, 4vw, 2rem);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: clamp(-50px, -10vw, -100px);
+    right: clamp(-50px, -10vw, -100px);
+    width: clamp(250px, 40vw, 400px);
+    height: clamp(250px, 40vw, 400px);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: clamp(-40px, -10vw, -80px);
+    left: clamp(-40px, -10vw, -80px);
+    width: clamp(200px, 35vw, 350px);
+    height: clamp(200px, 35vw, 350px);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: clamp(1.8rem, 8vw, 3.5rem);
+    font-weight: 900;
+    margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
+    letter-spacing: -1px;
+    animation: slideDown 0.8s ease;
+}
+
+.hero p {
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    opacity: 0.95;
+    margin-bottom: 0;
+    font-weight: 300;
+    animation: slideUp 0.8s ease 0.2s both;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== SEARCH SECTION ===== */
+.search-section {
+    position: relative;
+    margin-top: clamp(-3rem, -8vw, -5rem);
+    margin-bottom: clamp(3rem, 8vw, 5rem);
+    z-index: 10;
+    padding: 0 clamp(1rem, 4vw, 2rem);
+}
+
+.search-card {
+    background: white;
+    border-radius: clamp(12px, 3vw, 20px);
+    padding: clamp(1.5rem, 5vw, 3rem);
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.15);
+    max-width: 1100px;
+    margin: 0 auto;
+    animation: fadeIn 0.8s ease 0.4s both;
+    border: 1px solid rgba(102, 126, 234, 0.1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.search-card h3 {
+    color: var(--primary);
+    margin-bottom: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 800;
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1rem);
+}
+
+.search-card h3 i {
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+}
+
+/* ===== FORM ELEMENTS ===== */
+.form-group {
+    margin-bottom: clamp(1.5rem, 4vw, 2rem);
+}
+
+.form-label {
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: clamp(0.5rem, 1vw, 0.75rem);
+    display: block;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.form-control,
+.form-select {
+    border-radius: clamp(8px, 2vw, 12px);
+    border: 2px solid #e0e6ff;
+    padding: clamp(0.75rem, 2vw, 1rem) clamp(1rem, 2vw, 1.25rem);
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    transition: all 0.3s ease;
+    background: #f8fafb;
+    width: 100%;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 clamp(2px, 0.5vw, 4px) rgba(102, 126, 234, 0.1);
+}
+
+.amenities-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(120px, 30vw, 160px), 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+.form-check {
+    display: flex;
+    align-items: center;
+    padding: clamp(0.75rem, 2vw, 1rem);
+    border-radius: clamp(8px, 2vw, 10px);
+    transition: all 0.3s ease;
+    background: #f8fafb;
+}
+
+.form-check:hover {
+    background: #f0f4ff;
+}
+
+.form-check-input {
+    width: clamp(18px, 4vw, 20px);
+    height: clamp(18px, 4vw, 20px);
+    margin-right: clamp(0.75rem, 1.5vw, 1rem);
+    cursor: pointer;
+    border-radius: 5px;
+    border: 2px solid #d0d8ff;
+    accent-color: var(--primary);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 clamp(2px, 0.5vw, 3px) rgba(102, 126, 234, 0.1);
+}
+
+.form-check-label {
+    cursor: pointer;
+    margin-bottom: 0;
+    font-weight: 500;
+    color: #2c3e50;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+}
+
+.btn-search {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    border: none;
+    border-radius: clamp(8px, 2vw, 12px);
+    padding: clamp(0.9rem, 2vw, 1.2rem) clamp(1.5rem, 3vw, 2.5rem);
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+    margin-top: clamp(0.75rem, 2vw, 1rem);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.btn-search:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+    color: white;
+}
+
+.btn-search:active {
+    transform: translateY(-1px);
+}
+
+/* ===== MAP BUTTON SECTION ===== */
+.map-button-section {
+    text-align: center;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    border-top: 2px solid #e0e6ff;
+}
+
+.map-button-section p {
+    color: #5a6c7d;
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    font-weight: 500;
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+}
+
+.btn-view-map {
+    background: linear-gradient(135deg, var(--success) 0%, var(--success-light) 100%);
+    color: white;
+    border: none;
+    border-radius: clamp(8px, 2vw, 12px);
+    padding: clamp(0.85rem, 2vw, 1rem) clamp(1.5rem, 3vw, 2rem);
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(0.75rem, 1.5vw, 1rem);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.25);
+}
+
+.btn-view-map:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(16, 185, 129, 0.35);
+    color: white;
+}
+
+.btn-view-map i {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+/* ===== FEATURES SECTION ===== */
+.features-section {
+    padding: clamp(3rem, 10vw, 6rem) clamp(1rem, 4vw, 2rem);
+    background: white;
+}
+
+.features-title {
+    text-align: center;
+    margin-bottom: clamp(2rem, 6vw, 4rem);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+}
+
+.feature-card {
+    text-align: center;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: clamp(12px, 3vw, 16px);
+    background: linear-gradient(135deg, #f8fafb 0%, #f0f4ff 100%);
+    transition: all 0.3s ease;
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+    border: 1px solid #e0e6ff;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(102, 126, 234, 0.15);
+    border-color: var(--primary);
+}
+
+.feature-icon {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    color: var(--primary);
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.feature-card h4 {
+    color: #2c3e50;
+    margin-bottom: clamp(0.75rem, 2vw, 1.25rem);
+    font-weight: 800;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+}
+
+.feature-card p {
+    color: #5a6c7d;
+    line-height: 1.8;
+    font-weight: 400;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+}
+
+/* ===== BUDGET DISPLAY ===== */
+.budget-display {
+    font-size: clamp(1.3rem, 5vw, 1.6rem);
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: clamp(0.75rem, 2vw, 1rem);
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+}
+
+.range-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 10px;
+    background: linear-gradient(to right, #d0d8ff, #e0e6ff);
+    outline: none;
+    -webkit-appearance: none;
+    margin-top: clamp(0.5rem, 1vw, 0.75rem);
+}
+
+.range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: clamp(18px, 3vw, 24px);
+    height: clamp(18px, 3vw, 24px);
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    transition: all 0.2s ease;
+}
+
+.range-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.range-slider::-moz-range-thumb {
+    width: clamp(18px, 3vw, 24px);
+    height: clamp(18px, 3vw, 24px);
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+    .amenities-group {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .search-card {
+        border-radius: 15px;
+    }
+
+    .amenities-group {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-card {
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 3rem 1rem 2rem;
+    }
+
+    .search-section {
+        margin-top: -2rem;
+        margin-bottom: 2rem;
+    }
+
+    .search-card {
+        padding: 1.25rem;
+        border-radius: 12px;
+    }
+
+    .amenities-group {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .form-check {
+        padding: 0.75rem;
+    }
+
+    .features-section {
+        padding: 2rem 1rem;
+    }
+
+    .feature-card {
+        padding: 1.5rem 1rem;
+    }
+}

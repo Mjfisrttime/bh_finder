@@ -1,0 +1,58 @@
+# ==========================================================
+# BH FINDER - Git Ignore File
+# ==========================================================
+# Prevents sensitive files from being committed
+# ----------------------------------------------------------
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Log files
+*.log
+/logs/
+error_log
+php_errors.log
+
+# Uploaded files (user content)
+/owner/uploads/
+/admin/uploads/
+/uploads/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & local tool files
+.vscode/
+.idea/
+.qodo/
+*.swp
+*.swo
+*~
+
+# Cache files
+/cache/
+*.cache
+
+# Test files (optional - remove if you want to commit tests)
+/test/output/
+/test/results/
+
+# Database dumps (keep self-contained Laravel cloud seed SQL)
+*.sql
+*.dump
+!backend/database/seeders/data/bh_finder_legacy.sql
+
+# Sensitive documentation
+PROJECT_CHECK_REPORT.md
+# Remove this line if you want to commit the report

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BH FINDER — AI-Powered Boarding House Finder with smart room matching, tiered price intelligence, and interactive map discovery.">
+  <meta name="theme-color" content="#0F3D3E">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BH FINDER">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>BH FINDER — AI-Powered Boarding House Finder</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F6F4EF;
+      color: #14191A;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #bh-boot-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #F6F4EF;
+      z-index: 9999;
+      transition: opacity 220ms ease-out;
+    }
+
+    .bh-boot-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background-color: #0F3D3E;
+      color: #F6F4EF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      box-shadow: 0 8px 24px rgba(15, 61, 62, 0.16);
+      position: relative;
+    }
+
+    .bh-boot-mark::after {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      width: 18px;
+      height: 2px;
+      background-color: #C4633E;
+      border-radius: 2px;
+    }
+
+    .bh-boot-title {
+      margin-top: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #0F3D3E;
+    }
+
+    .bh-boot-bar {
+      margin-top: 14px;
+      width: 112px;
+      height: 2px;
+      background-color: #E5E0D6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bh-boot-bar-fill {
+      width: 44%;
+      height: 100%;
+      background-color: #C4633E;
+      border-radius: 999px;
+      animation: bhSlide 1.15s ease-in-out infinite;
+    }
+
+    @keyframes bhSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(250%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #bh-boot-loader {
+        transition: none;
+      }
+
+      .bh-boot-bar-fill {
+        animation: none;
+        width: 100%;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="bh-boot-loader" role="status" aria-live="polite" aria-label="Loading BH FINDER">
+    <div class="bh-boot-mark">BH</div>
+    <div class="bh-boot-title">BH FINDER</div>
+    <div class="bh-boot-bar"><div class="bh-boot-bar-fill"></div></div>
+  </div>
+  <script>
+    (function () {
+      var dismissed = false;
+      var observer = null;
+      var fallbackTimer = null;
+
+      function dismissBootLoader() {
+        if (dismissed) return;
+        dismissed = true;
+        if (observer) {
+          observer.disconnect();
+          observer = null;
+        }
+        if (fallbackTimer !== null) {
+          window.clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
+        var el = document.getElementById('bh-boot-loader');
+        if (el) {
+          el.style.pointerEvents = 'none';
+          el.style.opacity = '0';
+          window.setTimeout(function () {
+            if (el.parentNode) {
+              el.remove();
+            }
+          }, 240);
+        }
+      }
+
+      function hasFlutterView() {
+        return !!(
+          document.querySelector('flutter-view') ||
+          document.querySelector('flt-glass-pane')
+        );
+      }
+
+      window.addEventListener('flutter-first-frame', dismissBootLoader, { once: true });
+      window.addEventListener('error', dismissBootLoader, { once: true });
+
+      if (hasFlutterView()) {
+        dismissBootLoader();
+      } else if (typeof MutationObserver !== 'undefined') {
+        observer = new MutationObserver(function () {
+          if (hasFlutterView()) {
+            dismissBootLoader();
+          }
+        });
+        observer.observe(document.documentElement || document.body, {
+          childList: true,
+          subtree: true
+        });
+      }
+
+      fallbackTimer = window.setTimeout(dismissBootLoader, 8000);
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

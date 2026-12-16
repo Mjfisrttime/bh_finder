@@ -1,0 +1,112 @@
+/* ==========================================================
+ * BH FINDER — Shared Styles (main.css)
+ * ==========================================================
+ * Design tokens, resets, navbar, auth buttons
+ * Loaded via includes/header.php on all public pages
+ * ========================================================== */
+
+/* ===== DESIGN TOKENS ===== */
+:root {
+    --primary: #667eea;
+    --secondary: #764ba2;
+    --success: #10b981;
+    --success-light: #34d399;
+}
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.2);
+    padding: clamp(0.75rem, 2vw, 1rem) 0;
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    color: white !important;
+    letter-spacing: -0.5px;
+}
+
+.navbar-brand i {
+    margin-right: clamp(0.5rem, 1vw, 0.75rem);
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 500;
+    margin-left: clamp(0.75rem, 2vw, 1.25rem);
+    transition: all 0.3s ease;
+    position: relative;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+}
+
+.nav-link:hover {
+    color: white !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ===== AUTH BUTTONS ===== */
+.btn-auth {
+    border-radius: 25px;
+    padding: clamp(0.5rem, 1.5vw, 0.75rem) clamp(1rem, 2vw, 1.5rem);
+    font-weight: 600;
+    font-size: clamp(0.75rem, 2vw, 0.95rem);
+    transition: all 0.3s ease;
+    margin-left: clamp(0.5rem, 1vw, 0.75rem);
+}
+
+.btn-login {
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-login:hover {
+    background: white;
+    color: var(--primary);
+}
+
+.btn-register {
+    background: white;
+    color: var(--primary);
+}
+
+.btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .navbar-toggler {
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+}

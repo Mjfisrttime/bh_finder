@@ -1,0 +1,5 @@
+# Minimal .htaccess for Laragon
+# Use this if the main .htaccess causes 500 errors
+
+# Prevent directory listing
+Options -Indexes

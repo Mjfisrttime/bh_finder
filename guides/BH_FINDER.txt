@@ -1,0 +1,446 @@
+🚀 BH FINDER - 4-WEEK CAPSTONE DEVELOPMENT CHECKLIST
+✅ WEEK 1: DATABASE & AUTHENTICATION (Days 1-7)
+Day 1-2: Database Setup ✅
+•	  Install XAMPP (if not installed) ✅
+•	  Start Apache and MySQL services ✅
+•	  Open phpMyAdmin (http://localhost/phpmyadmin) ✅
+•	  Create new database "bh_finder" ✅
+•	  Import the SQL file (create tables + sample data) ✅
+•	  Verify all 3 tables exist: users, boarding_houses, rooms ✅
+•	  Test sample data is loaded (7 boarding houses, 21 rooms) ✅
+•	  Create database connection file: config/database.php ✅
+Deliverable: Working database with test data ✅
+________________________________________
+Day 3-4: User Authentication System
+•	  Create project folder structure:
+  bh_finder/
+  ├── config/
+  │   └── database.php
+  ├── includes/
+  │   ├── header.php
+  │   └── footer.php
+  ├── auth/
+  │   ├── register.php
+  │   ├── login.php
+  │   └── logout.php
+  ├── admin/
+  ├── owner/
+  ├── public/
+  └── index.php
+•	  Create register.php page:
+o	  Form fields: email, password, confirm password, full name, phone
+o	  Form validation (PHP)
+o	  Check if email already exists
+o	  Hash password using password_hash()
+o	  Insert new user with role='owner'
+o	  Success/error messages
+•	  Create login.php page:
+o	  Form fields: email, password
+o	  Verify credentials from database
+o	  Use password_verify() for password check
+o	  Start PHP session
+o	  Store user data in session variables
+o	  Redirect based on role (admin → admin dashboard, owner → owner dashboard)
+•	  Create logout.php:
+o	  Destroy session
+o	  Redirect to login page
+Deliverable: Working registration and login system
+________________________________________
+Day 5-6: Session Management & Security
+•	  Create includes/session.php:
+o	  Start session
+o	  Check if user is logged in
+o	  Verify user role
+•	  Create includes/auth_check.php:
+o	  Redirect to login if not logged in
+o	  Check user role permissions
+•	  Implement security measures:
+o	  Use prepared statements for all SQL queries (prevent SQL injection)
+o	  Use htmlspecialchars() for output (prevent XSS)
+o	  Add CSRF token to forms (optional but recommended)
+•	  Test authentication:
+o	  Try logging in with admin account (admin@bhfinder.com / admin123)
+o	  Try logging in with owner account (juan.delacruz@email.com / owner123)
+o	  Try accessing protected pages without login (should redirect)
+o	  Try accessing admin pages as owner (should deny access)
+Deliverable: Secure authentication system
+________________________________________
+Day 7: Admin Dashboard Setup
+•	  Create admin/dashboard.php:
+o	  Include auth check (admin only)
+o	  Display welcome message with admin name
+o	  Show statistics:
+•	Total boarding houses
+•	Total rooms
+•	Available rooms
+•	Total owners
+o	  Navigation menu: Dashboard, Manage Boarding Houses, Manage Users, Logout
+•	  Create simple Bootstrap layout:
+o	  Sidebar navigation
+o	  Top header with logout button
+o	  Main content area
+Deliverable: Basic admin dashboard with statistics
+________________________________________
+✅ WEEK 2: ADMIN CRUD & AI ENGINE (Days 8-14)
+Day 8-9: Admin - Manage Boarding Houses
+•	  Create admin/boarding_houses.php:
+o	  Display all boarding houses in a table
+o	  Show: BH name, owner name, address, city, room count
+o	  Add button: "Add New Boarding House"
+o	  Action buttons: Edit, Delete for each row
+•	  Create admin/add_boarding_house.php:
+o	  Form fields: owner (dropdown), name, address, city, barangay, description, contact
+o	  Dropdown populated from users table (role='owner')
+o	  Form validation
+o	  Insert into database
+o	  Redirect back to list with success message
+•	  Create admin/edit_boarding_house.php:
+o	  Pre-fill form with existing data
+o	  Update database
+o	  Redirect with success message
+•	  Create admin/delete_boarding_house.php:
+o	  Confirmation prompt (JavaScript)
+o	  Delete from database (cascade deletes rooms too)
+o	  Redirect with success message
+Deliverable: Full CRUD for boarding houses (admin view)
+________________________________________
+Day 10-11: Admin - Manage Rooms
+•	  Create admin/rooms.php?bh_id={id}:
+o	  Display all rooms for specific boarding house
+o	  Show: room number, price, capacity, status, amenities
+o	  Add button: "Add New Room"
+o	  Action buttons: Edit, Delete
+•	  Create admin/add_room.php?bh_id={id}:
+o	  Form fields: room number, price, capacity, status (dropdown)
+o	  Checkboxes for amenities: WiFi, AC, Bathroom, Kitchen, Parking
+o	  Description textarea
+o	  Insert into database
+o	  Redirect back to rooms list
+•	  Create admin/edit_room.php?id={id}:
+o	  Pre-fill form
+o	  Update database
+o	  Redirect with success message
+•	  Create admin/delete_room.php?id={id}:
+o	  Delete with confirmation
+o	  Redirect with success message
+Deliverable: Full CRUD for rooms (admin view)
+________________________________________
+Day 12-13: AI Recommendation Engine
+•	  Create includes/ai_engine.php:
+o	  Function: calculateMatchScore($room, $preferences)
+o	  Implement scoring algorithm:
+php
+    $score = 0;
+    
+    // Price matching (40 points)
+    if ($room['price'] <= $preferences['max_budget']) {
+        $score += 40;
+    }
+    
+    // Location matching (30 points)
+    if ($room['city'] == $preferences['city']) {
+        $score += 30;
+    }
+    
+    // Amenity matching (30 points, 6 per amenity)
+    if ($preferences['wifi'] && $room['has_wifi']) $score += 6;
+    if ($preferences['ac'] && $room['has_ac']) $score += 6;
+    if ($preferences['bathroom'] && $room['has_bathroom']) $score += 6;
+    if ($preferences['kitchen'] && $room['has_kitchen']) $score += 6;
+    if ($preferences['parking'] && $room['has_parking']) $score += 6;
+    
+    return $score;
+•	  Function: getRecommendations($preferences)
+•	Fetch all available rooms
+•	Calculate score for each
+•	Sort by score descending
+•	Return top matches
+•	  Test AI engine:
+•	  Create test file with sample preferences
+•	  Verify scores are calculated correctly
+•	  Verify sorting works properly
+Deliverable: Working AI recommendation engine
+________________________________________
+Day 14: Public Search Portal (Part 1)
+•	  Create index.php (homepage):
+o	  Hero section with search form
+o	  Form fields:
+•	Max budget (number input or range slider)
+•	City (dropdown: San Miguel, Tandag City, etc.)
+•	Amenities (checkboxes: WiFi, AC, Bathroom, Kitchen, Parking)
+•	Submit button "Find My Room"
+o	  Form submission (POST to search_results.php)
+•	  Create simple, attractive design:
+o	  Bootstrap navbar (Login/Register buttons)
+o	  Hero background image or gradient
+o	  Clear call-to-action
+o	  Mobile responsive
+Deliverable: Public search interface
+________________________________________
+✅ WEEK 3: OWNER DASHBOARD & SEARCH RESULTS (Days 15-21)
+Day 15-16: Search Results with AI
+•	  Create search_results.php:
+o	  Receive form data from index.php
+o	  Store preferences in variables
+o	  Call AI engine: getRecommendations($preferences)
+o	  Display results in cards/table:
+	  Match score badge (e.g., "85% Match" in green)
+	  Room details: price, capacity, amenities
+	  Boarding house info: name, address
+	  Contact information
+o	  Sort by match score (highest first)
+o	  Show "No results found" if empty
+•	  Add visual indicators:
+o	  Green badge for high match (70-100%)
+o	  Yellow badge for medium match (40-69%)
+o	  Red badge for low match (0-39%)
+o	  Icons for amenities (Font Awesome or Bootstrap icons)
+•	  Create "Why this score?" tooltip:
+o	  Show breakdown: "Price: ✓, Location: ✓, Amenities: 3/5"
+Deliverable: Working search with AI-powered results
+________________________________________
+Day 17-18: Owner Dashboard
+•	  Create owner/dashboard.php:
+o	  Include auth check (owner only)
+o	  Display welcome message with owner name
+o	  Show owner's statistics:
+•	Total boarding houses owned
+•	Total rooms listed
+•	Available rooms
+•	Occupied rooms
+o	  Navigation menu: Dashboard, My Boarding Houses, Logout
+•	  Create owner/boarding_houses.php:
+o	  Display ONLY this owner's boarding houses
+o	  Filter: WHERE owner_id = $_SESSION['user_id']
+o	  Show: BH name, address, room count
+o	  Action buttons: View Rooms, Edit, Delete
+•	  Create owner/add_boarding_house.php:
+o	  Same form as admin version
+o	  But owner_id automatically set to logged-in user
+o	  No need for owner dropdown
+•	  Create owner/edit_boarding_house.php:
+o	  Security check: verify BH belongs to this owner
+o	  Pre-fill form
+o	  Update database
+•	  Create owner/delete_boarding_house.php:
+o	  Security check: verify ownership
+o	  Delete with confirmation
+Deliverable: Owner can manage their own boarding houses
+________________________________________
+Day 19-20: Owner - Manage Rooms
+•	  Create owner/rooms.php?bh_id={id}:
+o	  Security check: verify BH belongs to this owner
+o	  Display rooms for this boarding house
+o	  Action buttons: Add, Edit, Delete
+•	  Create owner/add_room.php?bh_id={id}:
+o	  Security check: verify ownership
+o	  Same form as admin version
+o	  Insert into database
+•	  Create owner/edit_room.php?id={id}:
+o	  Security check: verify room's BH belongs to owner
+o	  Update database
+•	  Create owner/delete_room.php?id={id}:
+o	  Security check: verify ownership
+o	  Delete with confirmation
+Deliverable: Owner can fully manage their rooms
+________________________________________
+Day 21: Testing & Bug Fixing
+•	  Test all features systematically:
+o	  Registration: Try duplicate email, weak password
+o	  Login: Try wrong password, non-existent email
+o	  Admin: Add/edit/delete BH and rooms
+o	  Owner: Try to edit another owner's BH (should fail)
+o	  Search: Try different filters, verify AI scores
+o	  Logout: Verify session is destroyed
+•	  Fix critical bugs
+•	  Add user-friendly error messages
+•	  Test on mobile device (responsive design)
+Deliverable: Fully functional, tested system
+________________________________________
+✅ WEEK 4: DESIGN, DOCUMENTATION & PRESENTATION (Days 22-30)
+Day 22-24: Apply Bootstrap Design
+•	  Download Bootstrap 5 or use CDN
+•	  Create consistent layout across all pages:
+o	  Navigation bar (sticky top)
+o	  Footer with copyright
+o	  Consistent color scheme
+o	  Proper spacing and margins
+•	  Style each page type:
+o	  Public pages (index, search_results): Modern, inviting
+o	  Dashboard pages: Clean, professional
+o	  Forms: Clear labels, validation feedback
+o	  Tables: Striped rows, hover effects
+•	  Add Bootstrap components:
+o	  Buttons (primary, secondary, danger)
+o	  Cards for displaying listings
+o	  Alerts for success/error messages
+o	  Modals for confirmations (delete actions)
+o	  Form controls with validation states
+•	  Mobile optimization:
+o	  Test on mobile view (F12 → Responsive mode)
+o	  Adjust navbar for mobile (hamburger menu)
+o	  Stack cards vertically on small screens
+o	  Ensure all buttons are touch-friendly
+Deliverable: Professional-looking, responsive website
+________________________________________
+Day 25-26: Documentation (Most Important!)
+•	  System Documentation (12-15 pages):
+o	  Introduction (1 page)
+o	  Problem Statement (1 page)
+o	  Objectives (1 page)
+o	  Scope & Limitations (1 page)
+o	  System Architecture (2 pages with diagrams)
+o	  Database Design (2 pages with ERD and schema)
+o	  AI Algorithm Explanation (2 pages with flowchart)
+o	  System Features (2 pages with screenshots)
+o	  Testing & Results (1 page)
+o	  Conclusion & Recommendations (1 page)
+•	  Create diagrams:
+o	  ERD (Entity Relationship Diagram): Use draw.io or MySQL Workbench
+o	  System Architecture: Simple flowchart showing user flow
+o	  AI Flowchart: Show scoring algorithm steps
+o	  Use Case Diagram: Admin, Owner, Public user interactions
+•	  Take screenshots:
+o	  Every page of the system
+o	  Search results showing AI scores
+o	  Admin dashboard
+o	  Owner dashboard
+o	  Add/edit forms
+•	  Code documentation:
+o	  Add comments to ALL PHP files
+o	  Explain complex functions
+o	  Document database queries
+Deliverable: Complete written documentation
+________________________________________
+Day 27-28: User Manual & Installation Guide
+•	  Create User Manual (5-8 pages):
+o	  For Room Seekers:
+•	How to search for rooms
+•	Understanding match scores
+•	Reading room details
+o	  For Boarding House Owners:
+•	How to register
+•	How to add boarding houses
+•	How to manage rooms
+•	How to update availability
+o	  For Administrators:
+•	Managing all listings
+•	Managing user accounts
+•	Overseeing the platform
+•	  Create Installation Guide:
+o	  System requirements
+o	  XAMPP installation steps
+o	  Database setup instructions
+o	  File deployment steps
+o	  Configuration settings
+o	  Troubleshooting common issues
+•	  Include screenshots for every step
+Deliverable: User-friendly guides
+________________________________________
+Day 29: Presentation Preparation
+•	  Create PowerPoint (15-20 slides):
+1.	Title slide (project name, members, date)
+2.	Problem Statement (with examples)
+3.	Objectives
+4.	Target Audience & User Roles
+5.	System Architecture (diagram)
+6.	Database Design (ERD)
+7.	AI Recommendation Engine (algorithm explanation)
+8.	Features Overview
+9.	Admin Dashboard (screenshot)
+10.	Owner Dashboard (screenshot)
+11.	Public Search Portal (screenshot)
+12.	Search Results with AI Scores (screenshot)
+13.	Security Features
+14.	Testing Results
+15.	Challenges Faced
+16.	Future Enhancements
+17.	Conclusion
+18.	Demo Announcement
+19.	Q&A slide
+20.	Thank You slide
+•	  Prepare demo script:
+o	  Scenario 1: Room seeker searches (2 min)
+o	  Scenario 2: Owner adds new listing (2 min)
+o	  Scenario 3: Admin manages platform (1 min)
+o	  Total demo time: 5 minutes
+•	  Practice presenting:
+o	  Rehearse 3-5 times
+o	  Time yourself (aim for 10-15 minutes)
+o	  Prepare for common questions:
+•	"Why not use machine learning?"
+•	"How is this different from Facebook?"
+•	"Can you add feature X?"
+•	"What about security?"
+Deliverable: Polished presentation
+________________________________________
+Day 30: Final Review & Backup
+•	  Final system testing:
+o	  Test every single feature one more time
+o	  Ensure all links work
+o	  Check for typos and errors
+o	  Verify AI scores are displaying correctly
+•	  Backup everything:
+o	  Export database (SQL file)
+o	  Copy all project files
+o	  Save to USB drive
+o	  Upload to Google Drive / GitHub
+o	  Save documentation as PDF
+•	  Prepare for submission:
+o	  Bind printed documentation (if required)
+o	  Prepare USB with all files
+o	  Test on different computer (if possible)
+o	  Ensure everything runs smoothly
+•	  Mental preparation:
+o	  Review your documentation
+o	  Practice demo one last time
+o	  Get good sleep before presentation day
+o	  Be confident - you built something real!
+Deliverable: Submission-ready capstone project
+________________________________________
+🎯 DAILY PRODUCTIVITY TIPS
+Stay on Track:
+•	  Set daily goals (check off items above)
+•	  Work in 2-hour focused blocks (Pomodoro: 25 min work, 5 min break)
+•	  Test as you code (don't wait until end)
+•	  Commit to GitHub daily (backup + version control)
+•	  Ask for help immediately when stuck (don't waste hours)
+Time Management:
+•	Morning (3-4 hours): Coding (most productive time)
+•	Afternoon (2-3 hours): Testing & debugging
+•	Evening (1-2 hours): Documentation & design
+When You're Stuck:
+1.	Read error messages carefully
+2.	Google the exact error
+3.	Check PHP documentation
+4.	Ask ChatGPT/Claude for specific errors
+5.	Ask your professor/classmates
+________________________________________
+⚠️ CRITICAL REMINDERS
+Must-Do's:
+✅ Test every feature immediately after building it ✅ Comment your code as you write it ✅ Take screenshots as you build (for documentation) ✅ Backup daily (Google Drive + USB) ✅ Keep it simple - finish core features first
+Don't Do's:
+❌ Don't add extra features (stick to MVP) ❌ Don't try to make it perfect (good enough is enough) ❌ Don't skip documentation (it's 50% of your grade) ❌ Don't wait until last minute for testing ❌ Don't panic if something breaks (debugging is normal)
+________________________________________
+🏆 SUCCESS CRITERIA
+You'll know you're successful when:
+•	  All 3 user types can log in
+•	  Admin can manage everything
+•	  Owners can manage their own listings
+•	  Public users can search and see AI scores
+•	  Search results are sorted by match score
+•	  System is secure (password hashing, SQL injection prevention)
+•	  Design is clean and mobile-responsive
+•	  Documentation is complete
+•	  Demo runs smoothly without crashes
+________________________________________
+📞 EMERGENCY CONTACTS
+If you get stuck and need urgent help:
+•	Your professor/adviser
+•	Classmates/groupmates
+•	Online: Stack Overflow, PHP.net documentation
+•	AI: ChatGPT, Claude (me!)
+________________________________________
+Remember: A working, simple project with good documentation is BETTER than an ambitious, broken project with no documentation.
+You got this! 💪 Start with Day 1 tomorrow and follow this checklist every day.
+

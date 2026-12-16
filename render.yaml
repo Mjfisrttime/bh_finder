@@ -1,0 +1,68 @@
+# ==============================================================================
+# BH FINDER — Render Blueprint (Free Tier Laravel 13 Docker Web Service)
+# ==============================================================================
+# Pair with a Free MySQL database on TiDB Cloud Serverless or Aiven,
+# and host frontend/ on Vercel (Free).
+# ==============================================================================
+services:
+  - type: web
+    name: bh-finder-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: "BH Finder API"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_TIMEZONE
+        value: Asia/Manila
+      - key: APP_KEY
+        sync: false # Generate locally via: php artisan key:generate --show
+      - key: APP_URL
+        sync: false # e.g. https://bh-finder-api.onrender.com
+      - key: FRONTEND_URL
+        sync: false # e.g. https://your-app.vercel.app
+      - key: CORS_ALLOWED_ORIGIN_PATTERNS
+        value: "" # Optional regex for Vercel preview URLs
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: SANCTUM_TOKEN_EXPIRATION
+        value: "10080"
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        sync: false # TiDB Cloud / Aiven host
+      - key: DB_PORT
+        value: "4000" # TiDB Cloud uses 4000; Aiven gives a custom port
+      - key: DB_DATABASE
+        value: bh_finder_laravel
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: MYSQL_ATTR_SSL_CA
+        value: /etc/ssl/certs/ca-certificates.crt # Works directly with TiDB Cloud; leave blank if using MYSQL_ATTR_SSL_CA_CONTENT for Aiven
+      - key: MYSQL_ATTR_SSL_CA_CONTENT
+        sync: false # For Aiven: paste ca.pem contents (or base64)
+      - key: RUN_MIGRATIONS
+        value: "true"
+      - key: RUN_LEGACY_SEED
+        value: "true" # Idempotent: seeds initial properties/rooms & trains AI models; set to false after first boot if desired
+      - key: SEED_ADMIN_EMAIL
+        sync: false # Your production admin email (e.g. admin@yourdomain.com)
+      - key: SEED_ADMIN_PASSWORD
+        sync: false # Strong production admin password

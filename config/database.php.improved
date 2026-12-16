@@ -1,0 +1,71 @@
+<?php
+/**
+ * ==========================================================
+ * BH FINDER - Database Configuration (Improved Version)
+ * ==========================================================
+ * Uses environment variables for security
+ * Copy this to database.php and update with your values
+ * ----------------------------------------------------------
+ * Author: Mistiso Judyawon
+ * Version: 3.0 (Environment Variables)
+ * ==========================================================
+ */
+
+// Load environment variables (if using phpdotenv)
+// Uncomment if you install: composer require vlucas/phpdotenv
+// require_once __DIR__ . '/../vendor/autoload.php';
+// $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/..');
+// $dotenv->load();
+
+// Get environment (default to 'local')
+$env = $_ENV['APP_ENV'] ?? getenv('APP_ENV') ?? 'local';
+
+// Database configuration from environment variables
+if ($env === 'local') {
+    // 💻 Localhost - Use environment variables or defaults
+    $host = $_ENV['DB_HOST'] ?? getenv('DB_HOST') ?: 'localhost';
+    $dbname = $_ENV['DB_NAME'] ?? getenv('DB_NAME') ?: 'bh_finder';
+    $username = $_ENV['DB_USER'] ?? getenv('DB_USER') ?: 'root';
+    $password = $_ENV['DB_PASS'] ?? getenv('DB_PASS') ?: 'root';
+} else {
+    // ☁️ Production - MUST use environment variables
+    $host = $_ENV['DB_HOST'] ?? getenv('DB_HOST');
+    $dbname = $_ENV['DB_NAME'] ?? getenv('DB_NAME');
+    $username = $_ENV['DB_USER'] ?? getenv('DB_USER');
+    $password = $_ENV['DB_PASS'] ?? getenv('DB_PASS');
+    
+    // Fail if production credentials are missing
+    if (!$host || !$dbname || !$username) {
+        error_log("Database configuration missing for production environment");
+        die("Database configuration error. Please contact administrator.");
+    }
+}
+
+try {
+    // Create PDO connection
+    $pdo = new PDO(
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $username,
+        $password,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,          // Throw exceptions for errors
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,      // Fetch as associative arrays
+            PDO::ATTR_EMULATE_PREPARES => false                    // Use real prepared statements
+        ]
+    );
+
+} catch (PDOException $e) {
+    // Log detailed error
+    error_log("Database connection error: " . $e->getMessage());
+    
+    // Fail gracefully with minimal info
+    if ($env === 'local') {
+        die("<div style='color: red; font-weight: bold;'>❌ Connection Failed:</div> " . $e->getMessage());
+    } else {
+        die("Database connection error. Please try again later.");
+    }
+}
+
+// Alias for backward compatibility
+$conn = $pdo;
+?>

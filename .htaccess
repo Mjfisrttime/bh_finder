@@ -1,0 +1,33 @@
+# ==========================================================
+# BH FINDER - Apache Security Configuration (Laragon Compatible)
+# ==========================================================
+# Minimal version - should work on all Apache setups
+# ----------------------------------------------------------
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect sensitive files (Apache 2.4 syntax - works on Laragon)
+<FilesMatch "(?i)(^\.env(\..+)?$|\.(env|log|sql|bak|backup)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block direct access to internal directories
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Block access to includes/, config/, test/, utils/, guides/, models/, views/
+    RewriteRule ^includes/ - [F,L,NC]
+    RewriteRule ^config/ - [F,L,NC]
+    RewriteRule ^test/ - [F,L,NC]
+    RewriteRule ^utils/ - [F,L,NC]
+    RewriteRule ^guides/ - [F,L,NC]
+    RewriteRule ^models/ - [F,L,NC]
+    RewriteRule ^views/ - [F,L,NC]
+</IfModule>
