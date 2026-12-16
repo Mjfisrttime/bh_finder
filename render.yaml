@@ -9,6 +9,7 @@ services:
     name: bh-finder-api
     runtime: docker
     plan: free
+    region: singapore
     rootDir: backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
@@ -28,8 +29,7 @@ services:
         sync: false # e.g. https://bh-finder-api.onrender.com
       - key: FRONTEND_URL
         sync: false # e.g. https://your-app.vercel.app
-      - key: CORS_ALLOWED_ORIGIN_PATTERNS
-        value: "" # Optional regex for Vercel preview URLs
+      # Optional: add CORS_ALLOWED_ORIGIN_PATTERNS in Render Dashboard for Vercel preview URLs
       - key: LOG_CHANNEL
         value: stderr
       - key: LOG_LEVEL
@@ -55,9 +55,8 @@ services:
       - key: DB_PASSWORD
         sync: false
       - key: MYSQL_ATTR_SSL_CA
-        value: /etc/ssl/certs/ca-certificates.crt # Works directly with TiDB Cloud; leave blank if using MYSQL_ATTR_SSL_CA_CONTENT for Aiven
-      - key: MYSQL_ATTR_SSL_CA_CONTENT
-        sync: false # For Aiven: paste ca.pem contents (or base64)
+        value: /etc/ssl/certs/ca-certificates.crt # Works directly with TiDB Cloud
+      # For Aiven only: add MYSQL_ATTR_SSL_CA_CONTENT in Render Dashboard and clear MYSQL_ATTR_SSL_CA
       - key: RUN_MIGRATIONS
         value: "true"
       - key: RUN_LEGACY_SEED
